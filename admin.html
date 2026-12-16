@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AURA RP – Administration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a1c;--c1:#7c5cff;--c2:#19d3ff;--c3:#ff4fa3;--c4:#ffb020;--text:#eef1ff;--muted:#98a2cf;--line:rgba(150,165,255,.25);color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(900px 500px at 15% 0,#2a1d6e66,transparent),radial-gradient(800px 500px at 95% 100%,#ff4fa344,transparent),var(--bg);color:var(--text);font:400 1rem/1.6 "Outfit",system-ui,sans-serif;padding:1rem}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2{font-family:"Unbounded",sans-serif;margin:1.5rem 0 .8rem}h1{font-size:1.5rem}h2{font-size:1.1rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.stats{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.stat,.card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:1rem}
+.stat b{display:block;font:800 1.7rem "Unbounded",sans-serif;color:var(--c4)}
+.line{display:flex;justify-content:space-between;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.muted{color:var(--muted);font-size:.9rem}
+button,a.b{font:inherit;cursor:pointer;background:linear-gradient(120deg,var(--c1),var(--c3));color:#fff;border:0;border-radius:99px;padding:.4rem 1rem;margin:.15rem;text-decoration:none;display:inline-block;font-size:.9rem}
+button.g,a.g{background:rgba(255,255,255,.1);border:1px solid var(--line)}
+select{background:#0e1230;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:.4rem}
+#toast{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:#12204f;border:1px solid var(--line);padding:.7rem 1.2rem;border-radius:14px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Administration AURA RP</h1><div><span class="muted" id="who"></span> <a class="b g" href="jeu.html">Retour au jeu</a></div></div>
+  <p id="msg" class="muted">Chargement…</p>
+  <div id="app" hidden>
+    <div id="adm" hidden>
+      <h2>Statistiques</h2><div class="stats" id="stats"></div>
+      <h2>Joueurs</h2>
+      <p class="muted">Ville pour nommer un modérateur : <select id="city"></select></p>
+      <div id="players"></div>
+    </div>
+    <h2>Signalements en cours</h2><div id="reports"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
