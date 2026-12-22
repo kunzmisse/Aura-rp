@@ -1,10 +1,7 @@
 {
   "appId": "com.devhackers.auracity",
   "appName": "AURA CITY",
-  "webDir": ".",
-  "server": {
-    "androidScheme": "https"
-  },
+  "webDir": "www",
   "android": {
     "allowMixedContent": false
   }
