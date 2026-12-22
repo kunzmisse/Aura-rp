@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "AURA CITY",
+  "short_name": "AURA CITY",
+  "description": "Jeu de rôle en ligne AURA CITY",
+  "start_url": "./jeu.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070a1c",
+  "theme_color": "#070a1c",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
