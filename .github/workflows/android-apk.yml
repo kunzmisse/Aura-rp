@@ -34,9 +34,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
       - name: Install Capacitor
         run: npm install --no-audit --no-fund
+      - name: Prepare web bundle
+        run: |
+          mkdir -p www
+          cp index.html jeu.html jeu.js jeu3d.js aura.css config.js logo.svg manifest.webmanifest service-worker.js www/
       - name: Add Android platform
         run: npx cap add android
       - name: Sync web app
