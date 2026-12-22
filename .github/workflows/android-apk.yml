@@ -48,12 +48,19 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           p = Path('android/app/src/main/AndroidManifest.xml')
           s = p.read_text()
-          s = s.replace('android:name=".MainActivity" android:exported="true"', 'android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape"')
+          match = re.search(r'<activity\\b(?=[^>]*android:name="\\.MainActivity")[^>]*>', s)
+          if not match:
+              raise SystemExit('MainActivity declaration not found')
+          tag = match.group(0)
+          if 'android:screenOrientation=' in tag:
+              tag = re.sub(r'android:screenOrientation="[^"]+"', 'android:screenOrientation="landscape"', tag)
+          else:
+              tag = tag[:-1] + ' android:screenOrientation="landscape">'
+          s = s[:match.start()] + tag + s[match.end():]
           p.write_text(s)
-          if 'android:screenOrientation="landscape"' not in s:
-              raise SystemExit('Could not set landscape orientation in AndroidManifest.xml')
           PY
       - name: Build debug APK
         working-directory: android
