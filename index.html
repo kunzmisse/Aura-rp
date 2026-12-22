@@ -2,11 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>AURA RP – Ta vie, ton histoire, tes règles ,ta ville</title>
-<meta name="description" content="AURA RP : un jeu de rôle en ligne dans ton navigateur. Choisis un métier, rejoins une ville et vis ton histoire avec d’autres joueurs.">
+<title>AURA CITY – Ta vie, ton histoire, tes règles ,ta ville</title>
+<meta name="description" content="AURA CITY : un jeu de rôle en ligne dans ton navigateur. Choisis un métier, rejoins une ville et vis ton histoire avec d’autres joueurs.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a1c">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AURA CITY">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="aura.css">
@@ -15,14 +19,14 @@
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <div class="wrap">
   <header class="nav">
-    <a class="brand" href="index.html"><img src="logo.svg" alt="">AURA RP</a>
+    <a class="brand" href="index.html"><img src="logo.svg" alt="">AURA CITY</a>
     <a class="btn small" href="jeu.html">Jouer</a>
   </header>
 
   <section class="hero">
     <span class="tag">Un projet DEV HACKERS STUDIO</span>
     <h1>Ta ville. Ton métier. <span class="grad">Ton aura.</span></h1>
-    <p>AURA RP est un jeu de rôle en ligne qui se joue dans ton navigateur. Crée ton personnage, choisis ta voie et écris ton histoire avec d’autres joueurs.</p>
+    <p>AURA CITY est un jeu de rôle en ligne qui se joue dans ton navigateur. Crée ton personnage, choisis ta voie et écris ton histoire avec d’autres joueurs.</p>
     <a class="btn" href="#univers">Découvrir l’univers</a><a class="btn ghost" href="#rejoindre">Comment rejoindre</a>
     <div class="stats">
       <div class="stat"><b class="grad">2D</b><span>Une carte vue de dessus</span></div>
@@ -34,7 +38,7 @@
 
   <section class="sec" id="univers">
     <h2>Un monde à vivre</h2>
-    <p class="intro">Tout ce qui fait un vrai jeu de rôle, prévu pour AURA RP.</p>
+    <p class="intro">Tout ce qui fait un vrai jeu de rôle, prévu pour AURA CITY.</p>
     <div class="grid">
       <div class="card"><h3>Personnage unique</h3><p>Compose ton avatar avec une apparence, des tenues et un uniforme selon ton métier.</p></div>
       <div class="card"><h3>Métiers et grades</h3><p>Monte en grade, débloque des missions et des outils propres à ta profession.</p></div>
@@ -65,7 +69,7 @@
     <div class="land">
       <div>
         <h2>Joue en paysage</h2>
-        <p class="intro" style="margin:0">Sur téléphone, le jeu se joue en mode paysage pour voir toute la carte. Si ton écran est à la verticale, AURA RP te demandera de le tourner.</p>
+        <p class="intro" style="margin:0">Sur téléphone, le jeu se joue en mode paysage pour voir toute la carte. Si ton écran est à la verticale, AURA CITY te demandera de le tourner.</p>
       </div>
       <div class="phone" role="img" aria-label="Téléphone qui pivote en mode paysage"></div>
     </div>
@@ -93,9 +97,9 @@
 
   <section class="sec">
     <h2>Questions fréquentes</h2>
-    <details><summary>AURA RP est-il gratuit ?</summary><p>Oui, jouer sera gratuit. Des objets spéciaux pourront s’obtenir avec une monnaie premium, offerte lors d’événements.</p></details>
+    <details><summary>AURA CITY est-il gratuit ?</summary><p>Oui, jouer sera gratuit. Des objets spéciaux pourront s’obtenir avec une monnaie premium, offerte lors d’événements.</p></details>
     <details><summary>Faut-il installer quelque chose ?</summary><p>Non, le jeu se joue directement dans le navigateur, sur ordinateur ou sur téléphone en mode paysage.</p></details>
-    <details><summary>Quand ouvre le jeu ?</summary><p>AURA RP est en construction. L’ouverture sera annoncée ici dès que la première ville sera prête.</p></details>
+    <details><summary>Quand ouvre le jeu ?</summary><p>AURA CITY est en construction. L’ouverture sera annoncée ici dès que la première ville sera prête.</p></details>
     <details><summary>Comment récupérer mon compte ?</summary><p>Grâce à l’adresse e-mail utilisée à l’inscription, tu pourras réinitialiser ton mot de passe.</p></details>
   </section>
 
@@ -103,7 +107,8 @@
     <h2>La ville t’attend, <span class="grad">bientôt.</span></h2>
     <a class="btn" href="jeu.html">Jouer maintenant</a>
   </section>
-  <footer>© 2026 AURA RP, un projet DEV HACKERS STUDIO</footer>
+  <footer>© 2026 AURA CITY, un projet DEV HACKERS STUDIO</footer>
 </div>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
 </body>
 </html>
