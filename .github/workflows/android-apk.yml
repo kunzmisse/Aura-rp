@@ -1,0 +1,66 @@
+name: Build AURA CITY Android APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'jeu.html'
+      - 'jeu.js'
+      - 'jeu3d.js'
+      - 'aura.css'
+      - 'config.js'
+      - 'logo.svg'
+      - 'manifest.webmanifest'
+      - 'service-worker.js'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install Capacitor
+        run: npm install --no-audit --no-fund
+      - name: Add Android platform
+        run: npx cap add android
+      - name: Sync web app
+        run: npx cap sync android
+      - name: Force landscape orientation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('android/app/src/main/AndroidManifest.xml')
+          s = p.read_text()
+          s = s.replace('android:name=".MainActivity" android:exported="true"', 'android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape"')
+          p.write_text(s)
+          if 'android:screenOrientation="landscape"' not in s:
+              raise SystemExit('Could not set landscape orientation in AndroidManifest.xml')
+          PY
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AURA-CITY-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
